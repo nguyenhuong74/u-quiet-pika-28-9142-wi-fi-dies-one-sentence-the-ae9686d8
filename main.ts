@@ -34,7 +34,13 @@ const LINE: string =
 
 function validate(line: string): void {
   if (line.includes("\n") || line.includes("\r")) {
-    throw new Error("Entry must be a single line.");
+    throw new Error("Entry must be a single line: no newline or carriage return allowed.");
+  }
+  if (/https?:\/\//i.test(line) || /\bwww\./i.test(line)) {
+    throw new Error("Entry must not contain a URL (http://, https://, or www.).");
+  }
+  if (/@[A-Za-z0-9_]+/.test(line)) {
+    throw new Error("Entry must not contain an @account-name mention.");
   }
   const count = [...line].length;
   if (count < 1 || count > 240) {
